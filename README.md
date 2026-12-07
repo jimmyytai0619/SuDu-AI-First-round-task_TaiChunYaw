@@ -52,4 +52,7 @@ For each step below:
 - **What the AI did:** Created this repo, pushed, and wrote this section.
 - **What I did:** Picked the repo name and made it public so the reviewers can open it.
 
+### 8. Docker
 
+- **What the AI did:** Wrote a two-stage Dockerfile: the first stage builds the Vue app, the second runs Express serving both the API and the built frontend. Added a `docker-compose.yml` with a named volume for the SQLite file. Then it built the image and checked that the page loads, the API works, notes survive `docker compose down` / `up`, the container runs as a non-root user, and the health check reports `healthy`.
+- **What I did:** Asked for Docker as the bonus step and had it proven to work before committing.
