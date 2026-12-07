@@ -53,6 +53,3 @@ For each step below:
 - **What I did:** Picked the repo name and made it public so the reviewers can open it.
 
 
-## License
-
-MIT
