@@ -2,7 +2,7 @@
 
 A small note-taking app: create, view, edit and delete notes that have a title and some content.
 
-- **Frontend:** Vue 3 + Vite *(in progress)*
+- **Frontend:** Vue 3 (Composition API) + Vite + Tailwind CSS
 - **Backend:** Node.js + Express 5, REST API
 - **Database:** SQLite (Node's built-in `node:sqlite`, no native packages to compile)
 
@@ -10,7 +10,7 @@ A small note-taking app: create, view, edit and delete notes that have a title a
 
 ## Running it locally
 
-You need Node.js 22.13 or newer.
+You need Node.js 22.13 or newer. Run the API and the frontend in two terminals:
 
 ```bash
 cd server
@@ -18,7 +18,24 @@ npm install
 npm run dev
 ```
 
-The API runs on http://localhost:3000. Notes are saved to `server/data/notes.db`, which is created on first run.
+```bash
+cd client
+npm install
+npm run dev
+```
+
+Open http://localhost:5173. Vite forwards `/api` requests to the API on port 3000. Notes are saved to `server/data/notes.db`, which is created on first run.
+
+## Features
+
+- Create, view, edit and delete notes. Deleting asks for confirmation first.
+- Notes are shown as cards, most recently edited first. Click a card to edit it.
+- Search filters by title and content as you type.
+- Validation on both sides: the form blocks an empty title, and the API rejects bad input with per-field messages.
+- Errors are shown, not swallowed. If the server can't be reached, the form keeps what you typed so you can retry.
+- Works on phones: one column, and the editor opens as a bottom sheet.
+- Keyboard shortcuts: `n` new note, `/` search, `Ctrl`/`⌘` + `Enter` save, `Esc` close.
+- Small touches: card hover lift, fade-in/out when notes are added or removed, toasts after saving or deleting, and reduced motion respected.
 
 Run the tests:
 
@@ -76,7 +93,17 @@ server/
     routes/notes.js   the five REST endpoints and input validation
   test/
     notes.test.js     API tests (node:test)
-client/               Vue app (in progress)
+client/
+  src/
+    App.vue                  page layout, search, wires up the dialogs
+    api.js                   fetch wrapper (async/await), turns API errors into ApiError
+    composables/useNotes.js  notes list state + create/update/delete
+    components/
+      NoteCard.vue           one note in the grid
+      NoteEditor.vue         create/edit form
+      DeleteDialog.vue       delete confirmation
+      BaseModal.vue          shared dialog: Esc to close, focus handling, scroll lock
+    time.js                  "5 minutes ago" formatting
 ```
 
 Routes only deal with HTTP and validation, and all SQL is in `db.js`. Switching to MySQL later would only mean changing that one file.
