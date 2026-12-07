@@ -1,8 +1,7 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 
-// Use a throwaway in-memory database. Must be set before app.js (and db.js) load,
-// so the app is imported dynamically below instead of with a top-level import.
+// has to be set before db.js loads, hence the dynamic import
 process.env.DB_PATH = ':memory:';
 const { default: app } = await import('../src/app.js');
 
@@ -10,14 +9,13 @@ let server;
 let base;
 
 before(async () => {
-  server = app.listen(0); // port 0 = any free port
+  server = app.listen(0);
   await new Promise((resolve) => server.once('listening', resolve));
   base = `http://localhost:${server.address().port}/api`;
 });
 
 after(() => server.close());
 
-// Small helper: send JSON, get back { status, body }.
 const api = async (path, { method = 'GET', body } = {}) => {
   const res = await fetch(`${base}${path}`, {
     method,

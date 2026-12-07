@@ -6,8 +6,7 @@ const CONTENT_MAX = 50_000;
 
 const router = Router();
 
-// Returns { errors } or { value } so handlers stay flat.
-const validateNote = (body = {}) => {
+function validateNote(body = {}) {
   const { title, content = '' } = body;
   const errors = {};
 
@@ -23,18 +22,17 @@ const validateNote = (body = {}) => {
     errors.content = `Content must be at most ${CONTENT_MAX} characters.`;
   }
 
-  return Object.keys(errors).length
-    ? { errors }
-    : { value: { title: title.trim(), content } };
-};
+  if (Object.keys(errors).length) return { errors };
+  return { value: { title: title.trim(), content } };
+}
 
-// Turns ":id" into a positive integer, or null if it isn't one.
-const parseId = (raw) => {
+function parseId(raw) {
   const id = Number(raw);
   return Number.isInteger(id) && id > 0 ? id : null;
-};
+}
 
 const notFound = (res) => res.status(404).json({ error: 'Note not found.' });
+const badRequest = (res, fields) => res.status(400).json({ error: 'Validation failed.', fields });
 
 router.get('/', (req, res) => {
   res.json(notesRepo.list());
@@ -43,13 +41,13 @@ router.get('/', (req, res) => {
 router.get('/:id', (req, res) => {
   const id = parseId(req.params.id);
   const note = id && notesRepo.get(id);
-  return note ? res.json(note) : notFound(res);
+  if (!note) return notFound(res);
+  res.json(note);
 });
 
 router.post('/', (req, res) => {
   const { errors, value } = validateNote(req.body);
-  if (errors) return res.status(400).json({ error: 'Validation failed.', fields: errors });
-
+  if (errors) return badRequest(res, errors);
   res.status(201).json(notesRepo.create(value));
 });
 
@@ -58,15 +56,17 @@ router.put('/:id', (req, res) => {
   if (!id) return notFound(res);
 
   const { errors, value } = validateNote(req.body);
-  if (errors) return res.status(400).json({ error: 'Validation failed.', fields: errors });
+  if (errors) return badRequest(res, errors);
 
   const note = notesRepo.update(id, value);
-  return note ? res.json(note) : notFound(res);
+  if (!note) return notFound(res);
+  res.json(note);
 });
 
 router.delete('/:id', (req, res) => {
   const id = parseId(req.params.id);
-  return id && notesRepo.remove(id) ? res.status(204).end() : notFound(res);
+  if (!id || !notesRepo.remove(id)) return notFound(res);
+  res.status(204).end();
 });
 
 export default router;
