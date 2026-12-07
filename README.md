@@ -14,13 +14,11 @@ A small note-taking app: create, view, edit and delete notes that have a title a
 
 I built this with **Claude Code** (Claude Opus 5.5) as a pair programmer. I made the calls on stack, build order and scope, asked for explanations, and ran and checked the result myself. Claude wrote most of the first drafts of the code.
 
-For each step below:
-- **My prompt** is exactly what I typed, typos included.
-- **Better prompt** is how I'd write it now. My early prompts were short and relied on the AI to fill in the gaps, and being specific up front would have saved a few back-and-forth turns.
-- **What the AI did** and **what I did** are kept separate.
+Each step below keeps **what the AI did** separate from **what I did**. Where a step shows **my prompt**, it's tidied up from what I actually typed (my originals were short chat messages) but keeps the same request.
 
 ### 1. Understanding the task
 
+- **My prompt:** *(with the brief pasted in)* "This is the take-home task for an interview. Before writing any code, explain what it's asking for: the requirements, what's being graded and anything easy to miss."
 - **What the AI did:** Broke the brief down into required features, what's being graded, and the API shape. It flagged that the brief contradicts itself: one part prefers Express + SQLite for simplicity, another prefers Spring Boot + MySQL because that's the team's stack. It also listed gotchas: SQLite data is wiped on serverless hosts, CORS issues when frontend and backend are hosted separately, and the delete confirmation being easy to forget.
 - **What I did:** Read through the plan before letting anything get built, so I understood the scope first.
 
@@ -37,7 +35,7 @@ For each step below:
 
 ### 4. Finishing the backend (a bug the tests caught)
 
-- **My prompt:** *"Commit and finish the backend first and explain"*
+- **My prompt:** "Commit what we have, then finish the backend before moving on to the frontend, and explain how it works."
 - **What the AI did:** Wrote a `node:test` suite. One test failed: when one note was created and another edited in the same millisecond, they got the same `updated_at`, so "most recently updated first" came out wrong. It fixed this by generating timestamps in JavaScript that always move forward by at least 1ms. It also made Express serve the built frontend, so production is one URL with no CORS.
 - **What I did:** Ran `npm test` myself. At first it failed with "no such file or directory" because my terminal was in my home folder, not the project. That taught me that `npm` looks for `package.json` in whatever folder you're currently in. All 9 tests passed once I ran it from `server/`.
 
@@ -48,6 +46,7 @@ For each step below:
 
 ### 6. The Vue frontend (a bug found in browser testing)
 
+- **My prompt:** "Commit the current changes, then start building the Vue frontend."
 - **What the AI did:** Built the app and tested every flow in a browser. Testing found a real bug: when the server was unreachable, the form stayed open but showed no error. The code checked `err.fields ? '' : err.message`, and `fields` defaulted to `{}`. An empty object is truthy in JavaScript, so the message was always hidden. The fix checks `Object.keys(err.fields).length` instead.
 - **What I did:** Reviewed the result and committed it.
 
