@@ -18,12 +18,11 @@ Each step below keeps **what the AI did** separate from **what I did**. Where a 
 
 ### 1. Understanding the task
 
-- **My prompt:** *(with the brief attached)* "I've been given this take-home brief as part of an interview process. Before we write any code, please walk me through it: summarise the core requirements, highlight what the reviewers are likely to evaluate, and flag anything ambiguous or easy to overlook."
+- **My prompt:** "Before we write any code, please walk me through it: summarise the core requirements, highlight what the reviewers are likely to evaluate, and flag anything ambiguous or easy to overlook."
 - **What the AI did:** Broke the brief down into required features, what's being graded, and the API shape. It flagged that the brief contradicts itself: one part prefers Express + SQLite for simplicity, another prefers Spring Boot + MySQL because that's the team's stack. It also listed gotchas: SQLite data is wiped on serverless hosts, CORS issues when frontend and backend are hosted separately, and the delete confirmation being easy to forget.
 - **What I did:** Read through the plan before letting anything get built, so I understood the scope first.
 
 ### 2. Choosing the stack
-
 
 - **What the AI did:** Recommended Vue 3 + Express + SQLite with a clean UI plus some polish, served from one URL. It said Spring Boot is only worth it if I already know it well.
 - **What I did:** Went with Express + SQLite, so the whole project is JavaScript and I can explain every part of it.
