@@ -2,6 +2,10 @@
 
 A small note-taking app: create, view, edit and delete notes that have a title and some content.
 
+**Live demo:** https://notes-app-al2i.onrender.com
+
+> Hosted on Render's free tier: the first visit after a quiet period can take 30–60 seconds while it wakes up, and notes reset when the server restarts (no persistent disk on the free plan). Locally and with Docker, notes are saved permanently.
+
 - **Frontend:** Vue 3 (Composition API) + Vite + Tailwind CSS
 - **Backend:** Node.js + Express 5, REST API
 - **Database:** SQLite (Node's built-in `node:sqlite`, no native packages to compile)
