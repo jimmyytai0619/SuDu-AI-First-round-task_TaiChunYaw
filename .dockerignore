@@ -1,0 +1,9 @@
+**/node_modules
+**/dist
+server/data
+server/test
+*.db
+*.db-*
+.git
+.claude
+.DS_Store
